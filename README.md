@@ -17,7 +17,7 @@ Pages keep the current Wix addresses: `/`, `/services`, `/about-us`, `/testimoni
 
 ## Build
 
-Python 3.9 or later, no packages needed:
+Python 3.9 or later. Pillow (`pip install pillow`) makes the resized WebP images; without it the original images are copied as they are.
 
 ```sh
 python3 scripts/build.py
@@ -27,16 +27,9 @@ To pick up design changes, replace the files in `canvas/` with the current canva
 
 ## Deploy on Cloudflare
 
-Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** → choose this repo, then:
+The site runs as a Cloudflare Worker with static assets (`wrangler.jsonc`): every push to `main` redeploys `dist/` to https://aris-at-home.wramirez1980.workers.dev/. Unknown URLs get `dist/404.html`, and `/services` is served from `services.html`.
 
-| Setting | Value |
-| --- | --- |
-| Production branch | `main` |
-| Framework preset | None |
-| Build command | *(leave empty; `dist/` is committed)* |
-| Build output directory | `dist` |
-
-Every push to `main` then redeploys the site to `<project>.pages.dev`. To rebuild from `canvas/` on Cloudflare instead, set the build command to `python3 scripts/build.py`.
+`dist/_headers` sets the noindex header on preview builds and caches `/assets/` for a year. Images carry a content hash in their names and `site.js` a version query, so a changed file always gets a new URL.
 
 For extra privacy, put the preview behind Cloudflare Access (Zero Trust → Access → Applications) so only invited emails can open it.
 

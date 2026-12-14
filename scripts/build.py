@@ -6,6 +6,7 @@ and writes a static site to dist/, ready for Cloudflare (build output directory:
     python3 scripts/build.py              # preview build: concept banner, noindex, forms that don't send
     ARIS_PREVIEW=0 python3 scripts/build.py   # production build (wire the form to a real endpoint first)
 """
+import hashlib
 import os
 import re
 import shutil
@@ -40,6 +41,13 @@ ROUTE = {name.split('.')[0]: spec[1] for name, spec in PAGES.items()}
 BLOBS = {'977caa5413980202b33029639d4f2f8b': '/assets/img/aris-logo.png',
          'dc22dd9a1d13f38a35ec1c1dacb10bfb': '/assets/img/hero-caregiver.jpg',
          '2960ddc66eca566eb5d2040aa1bb3e17': '/assets/img/story-hands.jpg'}
+# Responsive WebP versions, with a content hash in each name so assets can be cached for a year.
+# name -> widths to generate, the sizes attribute, extra attributes for the <img>
+IMAGES = {
+    'aris-logo.png': ([192], None, ''),
+    'hero-caregiver.jpg': ([640, 960, 1400], '(min-width: 1080px) 440px, 100vw', ' fetchpriority="high" decoding="async"'),
+    'story-hands.jpg': ([640, 960, 1400], '(min-width: 1080px) 600px, 100vw', ' loading="lazy" decoding="async"'),
+}
 # Old Wix addresses that move (the six main pages keep their Wix addresses).
 REDIRECTS = [('/copy-of-contact', '/contact'), ('/companion-care-service', '/services#companion'),
              ('/personal-care-service', '/services#personal'), ('/memory-care', '/services#memory'),
@@ -133,6 +141,72 @@ def finish(body):
     return body
 
 
+def short_hash(path):
+    return hashlib.sha1(Path(path).read_bytes()).hexdigest()[:8]
+
+
+def make_images():
+    """Write resized WebP files to dist and return {original path: function that rewrites its <img> tag}."""
+    try:
+        from PIL import Image
+    except ImportError:  # Pillow missing: keep the original files
+        print('Pillow not installed: images are copied as they are')
+        return {}
+    rewrites = {}
+    for name, (widths, sizes, extra) in IMAGES.items():
+        src = STATIC / 'assets' / 'img' / name
+        stem, h = src.stem, short_hash(src)
+        im = Image.open(src)
+        im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB')
+        files = []
+        for w in widths:
+            out = f'{stem}.{h}.{w}.webp'
+            resized = im if im.width <= w else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+            resized.save(DIST / 'assets' / 'img' / out, 'WEBP', quality=78, method=6)
+            files.append((min(w, im.width), f'/assets/img/{out}'))
+        (DIST / 'assets' / 'img' / name).unlink()
+        default = files[1][1] if len(files) > 1 else files[0][1]
+        srcset = ', '.join(f'{url} {w}w' for w, url in files) if len(files) > 1 else ''
+
+        def rewrite(tag, default=default, srcset=srcset, sizes=sizes, extra=extra, name=name):
+            tag = tag.replace(f'src="/assets/img/{name}"', f'src="{default}"' +
+                              (f' srcset="{srcset}" sizes="{sizes}"' if srcset else '') + extra, 1)
+            return tag
+        rewrites[f'/assets/img/{name}'] = rewrite
+    return rewrites
+
+
+def responsive(body, rewrites):
+    def fix(m):
+        tag = m.group(0)
+        for path, rewrite in rewrites.items():
+            if f'src="{path}"' in tag:
+                return rewrite(tag)
+        return tag
+    return re.sub(r'<img [^>]*>', fix, body)
+
+
+HEAD_END, FOOT_START = '<!--/site-header-->', '<!--site-footer-->'
+
+
+def placed(name, markup):
+    """Mark where an imported header ends and an imported footer starts (they arrive wrapped in a <div>)."""
+    return markup + HEAD_END if name == 'Header' else FOOT_START + markup if name == 'Footer' else markup
+
+
+def landmarks(body):
+    """Wrap everything between the site header and the footer in <main>."""
+    assert body.count('</header>') == 1 and body.count('<footer') == 1, 'header/footer'
+    i = body.index(HEAD_END) + len(HEAD_END) if HEAD_END in body else body.index('</header>') + len('</header>')
+    j = body.index(FOOT_START) if FOOT_START in body else body.index('<footer')
+    out = body[:i] + '\n<main id="main">\n' + body[i:j] + '</main>\n' + body[j:]
+    return out.replace(HEAD_END, '').replace(FOOT_START, '')
+
+
+SITE_CSS = (STATIC / 'assets' / 'site.css').read_text(encoding='utf-8')
+JS_VERSION = short_hash(STATIC / 'assets' / 'site.js')
+
+
 def page(title, desc, style, body):
     robots = '<meta name="robots" content="noindex, nofollow">\n' if PREVIEW else ''
     return f'''<!doctype html>
@@ -145,13 +219,14 @@ def page(title, desc, style, body):
 {robots}<link rel="icon" href="/favicon.ico">
 <link rel="preload" href="/assets/fonts/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
 <style>
+{SITE_CSS}
 {style}
 </style>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v={JS_VERSION}" defer></script>
 </head>
 <body>
+<a class="ar-skip" href="#main">Skip to main content</a>
 {BANNER if PREVIEW else ''}
 {body}
 </body>
@@ -163,19 +238,21 @@ def build():
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(STATIC, DIST)
+    (DIST / 'assets' / 'site.css').unlink()  # inlined into every page
+    rewrites = make_images()
     for name, (out, route, active, title, desc) in PAGES.items():
         style, body = split(read(name))
         body = re.sub(r'<dc-import name="(\w+)"([^>]*)></dc-import>',
-                      lambda m: component(m.group(1), (re.search(r'active="(\w+)"', m.group(2)) or [None, active])[1]), body)
+                      lambda m: placed(m.group(1), component(m.group(1), (re.search(r'active="(\w+)"', m.group(2)) or [None, active])[1])), body)
         if name == 'Main.dc.html':
             body = mobile_header(body)
-        body = finish(body) + '\n' + callbar(route == '/')
+        body = landmarks(responsive(finish(body), rewrites)) + '\n' + callbar(route == '/')
         (DIST / out).write_text(page(title, desc, style, body), encoding='utf-8')
 
     # 404 page: header, a short message and the footer, styled by the homepage's layer.
     style, _ = split(read('Main.dc.html'))
     nf = ('<div id="top" style="font-family: \'Atkinson Hyperlegible\', Verdana, \'Segoe UI\', sans-serif; font-size: 18px; line-height: 1.6; '
-          'color: #03172A; background: #FFFFFF;">' + component('Header', None) +
+          'color: #03172A; background: #FFFFFF;">' + placed('Header', component('Header', None)) +
           '<section style="background: #EEF2F6;"><div style="max-width: 1240px; margin: 0 auto; padding: clamp(64px, 8vw, 120px) clamp(20px, 4vw, 40px); '
           'display: flex; flex-direction: column; align-items: flex-start; gap: 18px;">'
           '<h1 style="margin: 0; font-family: \'Zilla Slab\', Rockwell, Georgia, serif; font-weight: 700; font-size: clamp(40px, 4vw, 58px); '
@@ -184,15 +261,16 @@ def build():
           'Start from the homepage, or call us at (708) 934-4676.</p>'
           '<a href="/" style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; '
           'border-radius: 8px; background: #F5A624; color: #03172A; font-size: 18px; font-weight: 700; text-decoration: none;">Go to the homepage</a>'
-          '</div></section>' + component('Footer', None) + '</div>')
+          '</div></section>' + placed('Footer', component('Footer', None)) + '</div>')
     (DIST / '404.html').write_text(page('Page not found | ARIS at home', 'This page has moved or no longer exists.', style,
-                                        finish(nf) + '\n' + callbar(False)), encoding='utf-8')
+                                        landmarks(responsive(finish(nf), rewrites)) + '\n' + callbar(False)), encoding='utf-8')
 
     (DIST / '_redirects').write_text(''.join(f'{a} {b} 301\n' for a, b in REDIRECTS), encoding='utf-8')
     headers = '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n'
     if PREVIEW:
         headers += '  X-Robots-Tag: noindex, nofollow\n'
-    headers += '/assets/*\n  Cache-Control: public, max-age=604800\n'
+    # Images carry a content hash in their names and site.js a version query, so assets can be cached for a year.
+    headers += '/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n'
     (DIST / '_headers').write_text(headers, encoding='utf-8')
     (DIST / 'robots.txt').write_text('User-agent: *\nDisallow: /\n' if PREVIEW else 'User-agent: *\nAllow: /\n', encoding='utf-8')
 

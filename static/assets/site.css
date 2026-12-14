@@ -8,6 +8,8 @@
 @font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/atkinson-hyperlegible-latin-400-italic.woff2) format('woff2')}
 
+.ar-skip{position:absolute;left:8px;top:-80px;z-index:100;padding:12px 18px;border-radius:8px;background:#03172A;color:#FFFFFF;font-family:'Atkinson Hyperlegible',Verdana,sans-serif;font-size:17px;font-weight:700;text-decoration:none}
+.ar-skip:focus{top:8px}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 [id]{scroll-margin-top:16px}

@@ -1,0 +1,12 @@
+{
+  // Cloudflare Workers static site: serves dist/ as it is, no Worker code.
+  "name": "aris-at-home",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown URLs get dist/404.html with a 404 status instead of an empty response.
+    "not_found_handling": "404-page",
+    // /services is served from services.html.
+    "html_handling": "auto-trailing-slash"
+  }
+}

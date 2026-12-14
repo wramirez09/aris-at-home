@@ -9,8 +9,42 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="preload" href="/assets/fonts/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
 <style>
+/* Self-hosted fonts (SIL Open Font License) */
+@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/zilla-slab-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/zilla-slab-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/zilla-slab-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Zilla Slab';font-style:italic;font-weight:500;font-display:swap;src:url(/assets/fonts/zilla-slab-latin-500-italic.woff2) format('woff2')}
+@font-face{font-family:'Zilla Slab';font-style:italic;font-weight:600;font-display:swap;src:url(/assets/fonts/zilla-slab-latin-600-italic.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/atkinson-hyperlegible-latin-400-italic.woff2) format('woff2')}
+
+.ar-skip{position:absolute;left:8px;top:-80px;z-index:100;padding:12px 18px;border-radius:8px;background:#03172A;color:#FFFFFF;font-family:'Atkinson Hyperlegible',Verdana,sans-serif;font-size:17px;font-weight:700;text-decoration:none}
+.ar-skip:focus{top:8px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+[id]{scroll-margin-top:16px}
+
+/* Phone header and call bar, from the design's mobile board */
+.ar-menu,.ar-callbar,.ar-mob-only{display:none !important}
+@media (max-width:759px){
+  .ar-util{display:none !important}
+  .ar-hdr>div{padding-top:8px !important;padding-bottom:8px !important}
+  .ar-hdr img{width:56px !important;height:56px !important}
+  .ar-hdr nav[aria-label="Main"],.ar-hdr .ar-hdr-cta{display:none !important}
+  .ar-menu{display:inline-flex !important}
+  .ar-hdr.is-open nav[aria-label="Main"]{display:flex !important;flex-direction:column;align-items:stretch;flex-basis:100%;gap:0 !important;border-top:1px solid #D6DEE6}
+  .ar-hdr.is-open nav[aria-label="Main"] a,.ar-hdr.is-open .ar-mob-only{display:flex !important;justify-content:flex-start;width:100%;min-height:52px !important;border-bottom:1px solid #EEF2F6;box-shadow:none !important}
+  .ar-callbar{display:grid !important;position:fixed;left:0;right:0;bottom:0;z-index:40}
+  body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+}
+
+/* Preview note shown when a form is submitted */
+.ar-preview-note{margin:0;padding:12px 14px;border-radius:8px;background:#FEF2DE;color:#03172A;font-size:16px;line-height:1.5}
+.ar-preview-note:focus{outline:3px solid #F5A624;outline-offset:2px}
+.ar-preview-note a{color:#03172A;font-weight:700}
+
 body{margin:0;background:#03172A}
 *{box-sizing:border-box}
 a{color:#03172A}a:hover{color:#03172A}
@@ -57,9 +91,10 @@ nav[aria-label="Main"] a:hover{background-size:100% 3px}
 }
 }
 </style>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=86297c11" defer></script>
 </head>
 <body>
+<a class="ar-skip" href="#main">Skip to main content</a>
 <div class="ar-preview" role="note" style="padding: 10px 16px; background: #F5A624; color: #03172A; text-align: center; font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; font-size: 15px; line-height: 1.45;"><strong>Design concept</strong> for ARIS at home, prepared by Center Point Digital. This is not the live ARIS website. <a href="https://www.arisathome.com/" style="color: #03172A; font-weight: 700;">Go to arisathome.com</a></div>
 <div id="top" style="font-family: 'Atkinson Hyperlegible', Verdana, 'Segoe UI', sans-serif; font-size: 18px; line-height: 1.6; color: #03172A; background: #FFFFFF;">
 <div style="font-family: 'Atkinson Hyperlegible', Verdana, 'Segoe UI', sans-serif; font-size: 18px; line-height: 1.6; color: #03172A; background: #FFFFFF;">
@@ -74,7 +109,7 @@ nav[aria-label="Main"] a:hover{background-size:100% 3px}
 </div>
 <header class="ar-hdr" style="background: #FFFFFF; border-bottom: 1px solid #D6DEE6;">
 <div style="box-sizing: border-box; max-width: 1240px; margin: 0 auto; padding: 14px clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px;">
-<a href="/" style="display: inline-flex; align-items: center; text-decoration: none;"><img src="/assets/img/aris-logo.png" alt="ARIS at home, home page" width="72" height="72" style="display: block; width: 72px; height: 72px;"></a>
+<a href="/" style="display: inline-flex; align-items: center; text-decoration: none;"><img src="/assets/img/aris-logo.f1f4f5d0.192.webp" alt="ARIS at home, home page" width="72" height="72" style="display: block; width: 72px; height: 72px;"></a>
 <button type="button" class="ar-menu" aria-expanded="false" aria-controls="main-nav" aria-label="Menu" style="width: 48px; height: 48px; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 8px; background: transparent; color: #03172A; cursor: pointer;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
 <nav id="main-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; font-size: 17px; font-weight: 700;">
 <a href="/services" style="display: inline-flex; align-items: center; min-height: 44px; color: #03172A; text-decoration: none; box-shadow: inset 0 -3px 0 transparent;">Care services</a>
@@ -89,6 +124,8 @@ nav[aria-label="Main"] a:hover{background-size:100% 3px}
 </div>
 </header>
 </div>
+<main id="main">
+
 
 <section style="background: #EEF2F6;">
 <div style="max-width: 1240px; margin: 0 auto; padding: clamp(40px, 5vw, 72px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px 72px;">
@@ -189,6 +226,7 @@ nav[aria-label="Main"] a:hover{background-size:100% 3px}
 </div>
 </section>
 
+</main>
 <footer style="font-family: 'Atkinson Hyperlegible', Verdana, 'Segoe UI', sans-serif; font-size: 18px; line-height: 1.6; color: #D5DEE8; background: #03172A;">
 <svg width="100%" height="18" aria-hidden="true" style="display: block;">
 <defs>
@@ -202,7 +240,7 @@ nav[aria-label="Main"] a:hover{background-size:100% 3px}
 <div style="box-sizing: border-box; max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 40px) 32px; display: flex; flex-direction: column; gap: 40px;">
 <div style="display: flex; flex-wrap: wrap; gap: 40px 64px;">
 <div style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px;">
-<a href="/" style="display: inline-flex; align-items: center; text-decoration: none;"><img src="/assets/img/aris-logo.png" alt="ARIS at home, home page" width="96" height="96" style="display: block; width: 96px; height: 96px;"></a>
+<a href="/" style="display: inline-flex; align-items: center; text-decoration: none;"><img src="/assets/img/aris-logo.f1f4f5d0.192.webp" alt="ARIS at home, home page" width="96" height="96" style="display: block; width: 96px; height: 96px;"></a>
 <p style="margin: 0; max-width: 30em; font-size: 17px; line-height: 1.6;">Compassionate in-home care for Chicagoland families since 2011.</p>
 <p style="margin: 0; font-size: 17px; line-height: 1.6;">4413 Roosevelt Rd, Suite 111A<br>Hillside, IL 60162</p>
 <a href="tel:+17089344676" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 20px; font-weight: 700; color: #FFFFFF; text-decoration: none;">(708) 934-4676</a>
