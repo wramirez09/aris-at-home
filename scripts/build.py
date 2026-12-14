@@ -10,6 +10,7 @@ and writes a static site to dist/, ready for Cloudflare (build output directory:
 ARIS_SITE_URL sets the production address (default https://www.arisathome.com).
 """
 import hashlib
+import io
 import json
 import os
 import re
@@ -50,11 +51,13 @@ BLOBS = {'977caa5413980202b33029639d4f2f8b': '/assets/img/aris-logo.png',
          'dc22dd9a1d13f38a35ec1c1dacb10bfb': '/assets/img/hero-caregiver.jpg',
          '2960ddc66eca566eb5d2040aa1bb3e17': '/assets/img/story-hands.jpg'}
 # Responsive WebP versions, with a content hash in each name so assets can be cached for a year.
-# name -> widths to generate, the sizes attribute, extra attributes for the <img>
+# name -> widths to generate, the sizes attribute, extra attributes for the <img>, WebP settings.
+# The logo is lossless so its flat brand colors come out exact.
+PHOTO = {'quality': 78, 'method': 6}
 IMAGES = {
-    'aris-logo.png': ([192], None, ''),
-    'hero-caregiver.jpg': ([640, 960, 1400], '(min-width: 1080px) 440px, 100vw', ' fetchpriority="high" decoding="async"'),
-    'story-hands.jpg': ([640, 960, 1400], '(min-width: 1080px) 600px, 100vw', ' loading="lazy" decoding="async"'),
+    'aris-logo.png': ([192], None, '', {'lossless': True, 'quality': 100, 'method': 6}),
+    'hero-caregiver.jpg': ([640, 960, 1400], '(min-width: 1080px) 440px, 100vw', ' fetchpriority="high" decoding="async"', PHOTO),
+    'story-hands.jpg': ([640, 960, 1400], '(min-width: 1080px) 600px, 100vw', ' loading="lazy" decoding="async"', PHOTO),
 }
 # Old Wix addresses that move (the six main pages keep their Wix addresses).
 REDIRECTS = [('/copy-of-contact', '/contact'), ('/companion-care-service', '/services#companion'),
@@ -170,6 +173,23 @@ def short_hash(path):
     return hashlib.sha1(Path(path).read_bytes()).hexdigest()[:8]
 
 
+def to_srgb(im, icc):
+    """Convert pixels from an embedded color profile to plain sRGB.
+
+    Browsers apply a file's embedded profile, so the canvas shows the original logo through its
+    'Linear sRGB' profile. The WebP files written here carry no profile, so without this step the
+    browser would show the raw values: a darker navy and a redder orange than the design.
+    """
+    if not icc:
+        return im
+    from PIL import ImageCms
+    rgb = ImageCms.profileToProfile(im.convert('RGB'), ImageCms.ImageCmsProfile(io.BytesIO(icc)),
+                                    ImageCms.createProfile('sRGB'), outputMode='RGB')
+    if im.mode == 'RGBA':
+        rgb.putalpha(im.getchannel('A'))
+    return rgb
+
+
 def make_images():
     """Write resized WebP files to dist and return {original path: function that rewrites its <img> tag}."""
     try:
@@ -178,16 +198,21 @@ def make_images():
         print('Pillow not installed: images are copied as they are')
         return {}
     rewrites = {}
-    for name, (widths, sizes, extra) in IMAGES.items():
+    for name, (widths, sizes, extra, webp) in IMAGES.items():
         src = STATIC / 'assets' / 'img' / name
-        stem, h = src.stem, short_hash(src)
+        stem = src.stem
         im = Image.open(src)
-        im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB')
+        icc = im.info.get('icc_profile')
+        im = to_srgb(im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB'), icc)
         files = []
         for w in widths:
-            out = f'{stem}.{h}.{w}.webp'
             resized = im if im.width <= w else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-            resized.save(DIST / 'assets' / 'img' / out, 'WEBP', quality=78, method=6)
+            buf = io.BytesIO()
+            resized.save(buf, 'WEBP', **webp)
+            data = buf.getvalue()
+            # The hash is of the file served, so any change to the image or how it's made gets a new URL.
+            out = f'{stem}.{hashlib.sha1(data).hexdigest()[:8]}.{w}.webp'
+            (DIST / 'assets' / 'img' / out).write_bytes(data)
             files.append((min(w, im.width), f'/assets/img/{out}'))
         (DIST / 'assets' / 'img' / name).unlink()
         default = files[1][1] if len(files) > 1 else files[0][1]
