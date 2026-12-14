@@ -3,10 +3,14 @@
 Reads canvas/*.dc.html (the design source, exported from the Claude design canvas)
 and writes a static site to dist/, ready for Cloudflare (build output directory: dist).
 
-    python3 scripts/build.py              # preview build: concept banner, noindex, forms that don't send
-    ARIS_PREVIEW=0 python3 scripts/build.py   # production build (wire the form to a real endpoint first)
+    python3 scripts/build.py                  # preview build: concept banner, noindex, forms that don't send
+    ARIS_PREVIEW=0 python3 scripts/build.py   # production build: canonical tags, sitemap.xml, robots.txt that lists it
+                                              # (wire the forms to a real endpoint first)
+
+ARIS_SITE_URL sets the production address (default https://www.arisathome.com).
 """
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -15,6 +19,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CANVAS, STATIC, DIST = ROOT / 'canvas', ROOT / 'static', ROOT / 'dist'
 PREVIEW = os.environ.get('ARIS_PREVIEW', '1') != '0'
+# Production address: canonical tags, sitemap.xml, robots.txt and the structured data use it.
+SITE_URL = os.environ.get('ARIS_SITE_URL', 'https://www.arisathome.com').rstrip('/')
+# Where preview builds are served. The preview's structured data points its logo here so the image loads.
+PREVIEW_URL = os.environ.get('ARIS_PREVIEW_URL', 'https://aris-at-home.wramirez1980.workers.dev').rstrip('/')
 PHONE_HREF = 'tel:+17089344676'
 
 # canvas file -> output file, route, header tab, title, meta description
@@ -52,6 +60,23 @@ IMAGES = {
 REDIRECTS = [('/copy-of-contact', '/contact'), ('/companion-care-service', '/services#companion'),
              ('/personal-care-service', '/services#personal'), ('/memory-care', '/services#memory'),
              ('/respite-care', '/services#respite'), ('/veterancare', '/services#veterans')]
+
+# LocalBusiness structured data on the homepage. Name, address and phone are as the site footer shows them;
+# keep them identical to ARIS's Google Business Profile. No review or rating markup: Google doesn't show
+# stars for reviews a business publishes about itself.
+BUSINESS = {
+    'name': 'ARIS at home',
+    'legalName': 'ARIS at home, Inc.',
+    'description': 'Family-owned, non-medical in-home care from Hillside, IL since 2011: companion, personal and memory care, '
+                   'by the hour or around the clock.',
+    'telephone': '+1-708-934-4676',
+    'address': {'@type': 'PostalAddress', 'streetAddress': '4413 Roosevelt Rd, Suite 111A', 'addressLocality': 'Hillside',
+                'addressRegion': 'IL', 'postalCode': '60162', 'addressCountry': 'US'},
+    'areaServed': [{'@type': 'AdministrativeArea', 'name': f'{county} County, Illinois'} for county in ('Cook', 'DuPage', 'Lake')],
+    'foundingDate': '2011-02-08',
+}
+# ARIS's Facebook and LinkedIn page addresses go here once confirmed; they become sameAs links.
+SAME_AS = []
 
 MENU_ICON = ('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
              'stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line>'
@@ -207,7 +232,18 @@ SITE_CSS = (STATIC / 'assets' / 'site.css').read_text(encoding='utf-8')
 JS_VERSION = short_hash(STATIC / 'assets' / 'site.js')
 
 
-def page(title, desc, style, body):
+def business_jsonld(logo):
+    """The homepage's LocalBusiness <script>; logo is the site path of the logo image."""
+    asset = (PREVIEW_URL if PREVIEW else SITE_URL) + logo
+    data = {'@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': f'{SITE_URL}/#business', **BUSINESS,
+            'url': f'{SITE_URL}/', 'logo': asset, 'image': asset}
+    if SAME_AS:
+        data['sameAs'] = SAME_AS
+    text = json.dumps(data, ensure_ascii=False, indent=1).replace('<', '\\u003c')
+    return f'<script type="application/ld+json">\n{text}\n</script>\n'
+
+
+def page(title, desc, style, body, head=''):
     robots = '<meta name="robots" content="noindex, nofollow">\n' if PREVIEW else ''
     return f'''<!doctype html>
 <html lang="en"{' data-preview="1"' if PREVIEW else ''}>
@@ -216,7 +252,7 @@ def page(title, desc, style, body):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-{robots}<link rel="icon" href="/favicon.ico">
+{robots}{head}<link rel="icon" href="/favicon.ico">
 <link rel="preload" href="/assets/fonts/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -240,6 +276,8 @@ def build():
     shutil.copytree(STATIC, DIST)
     (DIST / 'assets' / 'site.css').unlink()  # inlined into every page
     rewrites = make_images()
+    logo = next((f'/assets/img/{p.name}' for p in sorted((DIST / 'assets' / 'img').glob('aris-logo.*.webp'))),
+                '/assets/img/aris-logo.png')
     for name, (out, route, active, title, desc) in PAGES.items():
         style, body = split(read(name))
         body = re.sub(r'<dc-import name="(\w+)"([^>]*)></dc-import>',
@@ -247,7 +285,12 @@ def build():
         if name == 'Main.dc.html':
             body = mobile_header(body)
         body = landmarks(responsive(finish(body), rewrites)) + '\n' + callbar(route == '/')
-        (DIST / out).write_text(page(title, desc, style, body), encoding='utf-8')
+        # Production pages name their own address on the production host. Preview pages carry noindex instead,
+        # and a canonical pointing elsewhere would mix the two signals.
+        head = '' if PREVIEW else f'<link rel="canonical" href="{SITE_URL}{route}">\n'
+        if route == '/':
+            head += business_jsonld(logo)
+        (DIST / out).write_text(page(title, desc, style, body, head), encoding='utf-8')
 
     # 404 page: header, a short message and the footer, styled by the homepage's layer.
     style, _ = split(read('Main.dc.html'))
@@ -272,12 +315,29 @@ def build():
     # Images carry a content hash in their names and site.js a version query, so assets can be cached for a year.
     headers += '/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n'
     (DIST / '_headers').write_text(headers, encoding='utf-8')
-    (DIST / 'robots.txt').write_text('User-agent: *\nDisallow: /\n' if PREVIEW else 'User-agent: *\nAllow: /\n', encoding='utf-8')
+    if PREVIEW:
+        # Crawling stays allowed so search engines can read the noindex on every page. A robots.txt block would hide
+        # the noindex, and a linked preview address could then still be listed without its content.
+        robots = '# Preview build: crawling is allowed so search engines can see the noindex on every page.\nUser-agent: *\nDisallow:\n'
+    else:
+        robots = f'User-agent: *\nDisallow:\n\nSitemap: {SITE_URL}/sitemap.xml\n'
+        urls = ''.join(f'  <url><loc>{SITE_URL}{spec[1]}</loc></url>\n' for spec in PAGES.values())
+        (DIST / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+                                          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n',
+                                          encoding='utf-8')
+    (DIST / 'robots.txt').write_text(robots, encoding='utf-8')
 
     for f in DIST.glob('*.html'):
         s = f.read_text(encoding='utf-8')
         for bad in ('.dc.html', '{{', '/_blob/', '<dc-import', 'x-dc'):
             assert bad not in s, f'{f.name}: leftover {bad}'
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+            json.loads(block)  # structured data must parse
+    if not PREVIEW:
+        for out, route, *_ in PAGES.values():
+            s = (DIST / out).read_text(encoding='utf-8')
+            assert s.count('rel="canonical"') == 1 and f'<link rel="canonical" href="{SITE_URL}{route}">' in s, f'{out}: canonical'
+            assert 'noindex' not in s, f'{out}: noindex left in a production page'
     print('built', sorted(p.name for p in DIST.glob('*.html')), 'preview' if PREVIEW else 'production')
 
 

@@ -9,4 +9,9 @@
     // /services is served from services.html.
     "html_handling": "auto-trailing-slash"
   }
+  // Launch settings (README, "Going live on www.arisathome.com"). Uncomment them in the same commit as the
+  // production build: they serve www.arisathome.com and stop serving the workers.dev address and version URLs.
+  // , "routes": [{ "pattern": "www.arisathome.com", "custom_domain": true }]
+  // , "workers_dev": false
+  // , "preview_urls": false
 }

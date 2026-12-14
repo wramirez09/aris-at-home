@@ -1,2 +1,3 @@
+# Preview build: crawling is allowed so search engines can see the noindex on every page.
 User-agent: *
-Disallow: /
+Disallow:
