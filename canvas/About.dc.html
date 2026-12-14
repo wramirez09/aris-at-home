@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ARIS at home — Our story</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Zilla+Slab:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#03172A}
+*{box-sizing:border-box}
+a{color:#03172A}a:hover{color:#03172A}
+:focus-visible{outline:3px solid #F5A624;outline-offset:2px;box-shadow:0 0 0 2px #03172A}
+/* Agency layer, shared with the homepage: layout utilities, tight display type, scroll reveals, tactile hovers. Motion waits for prefers-reduced-motion: no-preference. */
+.ar-grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.ar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ar-grid>.m-2{grid-column:1/-1}}
+@media (min-width:1080px){.ar-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.ar-grid>.s-4{grid-column:span 4}.ar-grid>.s-5{grid-column:span 5}.ar-grid>.s-6{grid-column:span 6}.ar-grid>.s-7{grid-column:span 7}.ar-grid>.s-8{grid-column:span 8}.ar-grid>.r-2{grid-row:span 2}}
+.ar-split{display:grid;gap:48px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.ar-split{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px 96px;align-items:start}.ar-split.is-wide{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.ar-sticky{position:sticky;top:48px}}
+.ar-proc{list-style:none;margin:0;padding:0}
+.ar-proc>li{position:relative;padding:0 0 56px 64px}
+.ar-proc>li:last-child{padding-bottom:0}
+.ar-proc>li:not(:last-child)::after{content:"";position:absolute;left:11px;top:30px;bottom:-4px;width:4px;background:#03172A}
+.ar-proc.is-years>li:not(:last-child)::after{top:35px}
+.ar-week{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.ar-week{grid-template-columns:240px minmax(0,1fr);align-items:center;gap:24px}}
+.ar-days{list-style:none;margin:0;padding:0;display:grid;gap:6px;grid-template-columns:repeat(7,minmax(0,1fr))}
+@media (max-width:599px){.ar-dl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media (min-width:600px){.ar-sm{display:none}}
+.ar-cell{transition:border-color .25s cubic-bezier(.22,1,.36,1),box-shadow .25s cubic-bezier(.22,1,.36,1),translate .25s cubic-bezier(.22,1,.36,1)}
+.ar-cell:hover{box-shadow:0 24px 48px -32px rgba(3,23,42,.5)}
+.ar-cell.is-line:hover{border-color:#03172A !important}
+.ar-row .ar-go{transition:background-color .25s cubic-bezier(.22,1,.36,1)}
+.ar-row:hover .ar-go{background:#F5A624 !important}
+a[style*="border: 2px solid #FFFFFF"]:hover{background:rgba(255,255,255,.12) !important}
+a[style*="background: #F5A624"]:hover{box-shadow:inset 0 0 0 2px #03172A}
+a[style*="border: 2px solid #03172A"]:hover{background:#EEF2F6 !important}
+a[style*="background: #03172A; color: #FFFFFF"]:hover{background:#1A5573 !important}
+button[type="submit"]:hover{box-shadow:inset 0 0 0 2px #03172A}
+@keyframes aris-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: no-preference){
+nav[aria-label="Main"] a{background-image:linear-gradient(#F5A624,#F5A624);background-repeat:no-repeat;background-position:0 100%;background-size:0 3px;transition:background-size .3s cubic-bezier(.22,1,.36,1)}
+nav[aria-label="Main"] a:hover{background-size:100% 3px}
+.ar-cell:hover{translate:0 -3px}
+@supports (animation-timeline: view()){
+#top > section ~ section:not(.ar-own) > div{animation:aris-rise linear both;animation-timeline:view();animation-range:entry 0% entry 280px}
+.rv,.rv-kids>*{animation:aris-rise linear both;animation-timeline:view();animation-range:entry 0% entry 280px}
+.rv-kids>*:nth-child(2){animation-range:entry 40px entry 320px}
+.rv-kids>*:nth-child(3){animation-range:entry 80px entry 360px}
+.rv-kids>*:nth-child(4){animation-range:entry 120px entry 400px}
+.rv-kids>*:nth-child(5){animation-range:entry 160px entry 440px}
+.rv-kids>*:nth-child(6){animation-range:entry 200px entry 480px}
+}
+}
+</style>
+</helmet>
+<div id="top" style="font-family: 'Atkinson Hyperlegible', Verdana, 'Segoe UI', sans-serif; font-size: 18px; line-height: 1.6; color: #03172A; background: #FFFFFF;">
+<dc-import name="Header" active="story" hint-size="100%,146px"></dc-import>
+
+<section style="background: #EEF2F6;">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(40px, 5vw, 72px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; gap: 40px 64px;">
+<div style="flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 18px;">
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; font-size: 15px; color: #1A5573;"><a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #1A5573;">Home</a><span aria-hidden="true">/</span><span aria-current="page" style="font-weight: 700; color: #03172A;">Our story</span></nav>
+<p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; line-height: 1.6; letter-spacing: 0.14em; text-transform: uppercase; color: #03172A;"><span aria-hidden="true" style="flex: 0 0 12px; width: 12px; height: 12px; background: #F5A624;"></span>Our story</p>
+<h1 style="margin: 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: clamp(40px, 4vw, 58px); line-height: 1.05; letter-spacing: -0.025em; color: #03172A; text-wrap: balance;">Family-owned in Hillside <em style="font-style: italic; font-weight: 600; color: #03172A; text-decoration-line: underline; text-decoration-color: #F5A624; text-decoration-thickness: 0.12em; text-underline-offset: 0.14em;">since 2011.</em></h1>
+<p style="margin: 0; max-width: 36em; font-size: 20px; line-height: 1.55; color: #33445A;">ARIS at home is a locally based, family-owned, non-medical home care provider, not a franchise. Co-owners Travis Slaby and Dan Grycza opened our doors on February 8, 2011, and still lead the company today.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px;">
+<a href="Contact.dc.html" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 28px; border-radius: 8px; background: #F5A624; color: #03172A; font-size: 18px; font-weight: 700; text-decoration: none;">Get care options</a>
+<a href="Careers.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 24px; border-radius: 8px; background: #FFFFFF; border: 2px solid #03172A; color: #03172A; font-size: 18px; font-weight: 700; text-decoration: none;">Join our team</a>
+</div>
+</div>
+<div style="flex: 2 1 380px; min-width: 0;">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; padding: 24px; border-radius: 12px; text-align: center; background: #DCE4EC; color: #2D4257; font-size: 16px; font-weight: 700; line-height: 1.4;">Photo: the ARIS team in Hillside</div>
+</div>
+</div>
+</section>
+
+<section class="ar-own" aria-labelledby="timeline-title" style="background: #FFFFFF;">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(64px, 7vw, 100px) clamp(20px, 4vw, 40px); ">
+<div class="ar-split">
+<div class="ar-sticky rv" style="display: flex; flex-direction: column; align-items: flex-start; gap: 16px;">
+<p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; line-height: 1.6; letter-spacing: 0.14em; text-transform: uppercase; color: #03172A;"><span aria-hidden="true" style="flex: 0 0 12px; width: 12px; height: 12px; background: #F5A624;"></span>How we got here</p>
+<h2 id="timeline-title" style="margin: 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -0.02em; color: #03172A; text-wrap: balance;">Built by people who know home care.</h2>
+<p style="margin: 0; max-width: 34em; font-size: 19px; line-height: 1.6; color: #33445A;">Travis and Dan both worked in home care for years before they opened ARIS together. Here’s the path, from 2002 to today.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-top: 8px;"><a href="Contact.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; gap: 10px; padding: 0 28px; background: #F5A624; color: #03172A; border-radius: 8px; font-size: 18px; font-weight: 700; text-decoration: none;">Get care options</a><a href="tel:+17089344676" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 18px; font-weight: 700; color: #03172A;">Call (708) 934-4676</a></div>
+</div>
+<ol class="ar-proc is-years rv-kids" style="padding-top: 4px;"><li><span aria-hidden="true" style="position: absolute; left: 0; top: 9px; width: 26px; height: 26px; background: #F5A624; border: 3px solid #03172A;"></span><p style="margin: 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: clamp(34px, 3vw, 40px); line-height: 1.1; letter-spacing: -0.02em; color: #03172A;">2002</p><p style="margin: 10px 0 0; max-width: 32em; font-size: 19px; line-height: 1.6; color: #33445A;">Travis Slaby begins his career in healthcare recruiting, and later manages a home care office in Oak Park.</p></li><li><span aria-hidden="true" style="position: absolute; left: 0; top: 9px; width: 26px; height: 26px; background: #F5A624; border: 3px solid #03172A;"></span><p style="margin: 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: clamp(34px, 3vw, 40px); line-height: 1.1; letter-spacing: -0.02em; color: #03172A;">2006</p><p style="margin: 10px 0 0; max-width: 32em; font-size: 19px; line-height: 1.6; color: #33445A;">Travis and Dan Grycza meet while working for a medical home care company.</p></li><li><span aria-hidden="true" style="position: absolute; left: 0; top: 9px; width: 26px; height: 26px; background: #F5A624; border: 3px solid #03172A;"></span><p style="margin: 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: clamp(34px, 3vw, 40px); line-height: 1.1; letter-spacing: -0.02em; color: #03172A; text-decoration-line: underline; text-decoration-color: #F5A624; text-decoration-thickness: 0.12em; text-underline-offset: 0.14em;">2011</p><p style="margin: 10px 0 0; max-width: 32em; font-size: 19px; line-height: 1.6; color: #33445A;">After shaping the idea in 2010, they open ARIS at home in Hillside on February 8.</p></li><li><span aria-hidden="true" style="position: absolute; left: 0; top: 9px; width: 26px; height: 26px; background: #F5A624; border: 3px solid #03172A;"></span><p style="margin: 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: clamp(34px, 3vw, 40px); line-height: 1.1; letter-spacing: -0.02em; color: #03172A;">2012</p><p style="margin: 10px 0 0; max-width: 32em; font-size: 19px; line-height: 1.6; color: #33445A;">Charmain Coleman, who started as a field caregiver, becomes our Home Care Liaison.</p></li><li><span aria-hidden="true" style="position: absolute; left: 0; top: 9px; width: 26px; height: 26px; background: #F5A624; border: 3px solid #03172A;"></span><p style="margin: 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: clamp(34px, 3vw, 40px); line-height: 1.1; letter-spacing: -0.02em; color: #03172A;">2015</p><p style="margin: 10px 0 0; max-width: 32em; font-size: 19px; line-height: 1.6; color: #33445A;">Charmain is named Director of Home Services.</p></li><li><span aria-hidden="true" style="position: absolute; left: 0; top: 9px; width: 26px; height: 26px; background: #F5A624; border: 3px solid #03172A;"></span><p style="margin: 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: clamp(34px, 3vw, 40px); line-height: 1.1; letter-spacing: -0.02em; color: #03172A;">2020</p><p style="margin: 10px 0 0; max-width: 32em; font-size: 19px; line-height: 1.6; color: #33445A;">Travis’s mother, one of our caregivers, retires at the end of the year.</p></li><li><span aria-hidden="true" style="position: absolute; left: 0; top: 9px; width: 26px; height: 26px; background: #F5A624; border: 3px solid #03172A;"></span><p style="margin: 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: clamp(34px, 3vw, 40px); line-height: 1.1; letter-spacing: -0.02em; color: #03172A;">Today</p><p style="margin: 10px 0 0; max-width: 32em; font-size: 19px; line-height: 1.6; color: #33445A;">Travis and Dan still lead ARIS from Hillside, with Charmain as Director of Home Services.</p></li></ol>
+</div>
+</div>
+</section>
+
+<section class="ar-own" aria-labelledby="team-title" style="background: #EEF2F6;">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(64px, 7vw, 100px) clamp(20px, 4vw, 40px); display: flex; flex-direction: column; gap: 48px;">
+<div class="rv" style="max-width: 760px; display: flex; flex-direction: column; gap: 14px;">
+<p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; line-height: 1.6; letter-spacing: 0.14em; text-transform: uppercase; color: #03172A;"><span aria-hidden="true" style="flex: 0 0 12px; width: 12px; height: 12px; background: #F5A624;"></span>Our leadership</p>
+<h2 id="team-title" style="margin: 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -0.02em; color: #03172A; text-wrap: balance;">The people behind ARIS.</h2>
+<p style="margin: 0; max-width: 34em; font-size: 19px; line-height: 1.6; color: #33445A;">Before you let someone into a parent’s home, you should know who runs the company. ARIS is led by its two co-owners and a director who started as a caregiver.</p>
+</div>
+<div class="ar-grid rv-kids">
+<article class="ar-cell s-7 m-2" style="display: flex; flex-direction: column; gap: 24px; padding: clamp(24px, 3vw, 40px); border-radius: 16px; background: #FFFFFF;">
+<p style="margin: 0; font-size: 14px; font-weight: 700; line-height: 1.6; letter-spacing: 0.14em; text-transform: uppercase; color: #1A5573;">Co-owners since 2011</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 32px;">
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; padding: 24px; border-radius: 12px; text-align: center; background: #DCE4EC; color: #2D4257; font-size: 16px; font-weight: 700; line-height: 1.4;">Photo: Travis Slaby</div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 6px;"><h3 style="margin: 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: 26px; line-height: 1.2; letter-spacing: -0.015em; color: #03172A;">Travis Slaby</h3><p style="margin: 0; font-size: 14px; font-weight: 700; line-height: 1.5; letter-spacing: 0.08em; text-transform: uppercase; color: #1A5573;">Co-owner</p></div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #33445A;">Began in healthcare recruiting in 2002 and later managed a home care office in Oak Park before co-founding ARIS.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; padding: 24px; border-radius: 12px; text-align: center; background: #DCE4EC; color: #2D4257; font-size: 16px; font-weight: 700; line-height: 1.4;">Photo: Dan Grycza</div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 6px;"><h3 style="margin: 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: 26px; line-height: 1.2; letter-spacing: -0.015em; color: #03172A;">Dan Grycza</h3><p style="margin: 0; font-size: 14px; font-weight: 700; line-height: 1.5; letter-spacing: 0.08em; text-transform: uppercase; color: #1A5573;">Co-owner &amp; Director of Operations</p></div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #33445A;">Has worked in home health care since 2006, after starting out as a restaurant server.</p>
+</div>
+</div>
+</article>
+<article class="ar-cell s-5 m-2" style="display: flex; flex-direction: column; gap: 20px; padding: clamp(24px, 3vw, 40px); border-radius: 16px; background: #03172A; color: #FFFFFF;">
+<p style="margin: 0; font-size: 14px; font-weight: 700; line-height: 1.6; letter-spacing: 0.14em; text-transform: uppercase; color: #F5A624;">From caregiver to director</p>
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; padding: 24px; border-radius: 12px; text-align: center; background: #DCE4EC; color: #2D4257; font-size: 16px; font-weight: 700; line-height: 1.4;">Photo: Charmain Coleman</div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 6px;"><h3 style="margin: 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: 26px; line-height: 1.2; letter-spacing: -0.015em; color: #FFFFFF;">Charmain Coleman</h3><p style="margin: 0; font-size: 14px; font-weight: 700; line-height: 1.5; letter-spacing: 0.08em; text-transform: uppercase; color: #B9C6D3;">Director of Home Services</p></div>
+<ol aria-label="Charmain’s path at ARIS" style="list-style: none; margin: 4px 0 0; padding: 0;"><li style="position: relative; padding: 0 0 18px 32px;"><span aria-hidden="true" style="position: absolute; left: 6px; top: 20px; bottom: -6px; width: 2px; background: rgba(213, 222, 232, 0.4);"></span><span aria-hidden="true" style="position: absolute; left: 0; top: 5px; width: 14px; height: 14px; background: #F5A624; border: 2px solid #FFFFFF;"></span><strong style="display: block; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-size: 20px; line-height: 1.3; color: #FFFFFF;">Field caregiver</strong><span style="display: block; font-size: 16px; line-height: 1.5; color: #D5DEE8;">Where Charmain started with ARIS</span></li><li style="position: relative; padding: 0 0 18px 32px;"><span aria-hidden="true" style="position: absolute; left: 6px; top: 20px; bottom: -6px; width: 2px; background: rgba(213, 222, 232, 0.4);"></span><span aria-hidden="true" style="position: absolute; left: 0; top: 5px; width: 14px; height: 14px; background: #F5A624; border: 2px solid #FFFFFF;"></span><strong style="display: block; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-size: 20px; line-height: 1.3; color: #FFFFFF;">2012</strong><span style="display: block; font-size: 16px; line-height: 1.5; color: #D5DEE8;">Home Care Liaison</span></li><li style="position: relative; padding: 0 0 0px 32px;"><span aria-hidden="true" style="position: absolute; left: 0; top: 5px; width: 14px; height: 14px; background: #F5A624; border: 2px solid #FFFFFF;"></span><strong style="display: block; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-size: 20px; line-height: 1.3; color: #FFFFFF;">2015</strong><span style="display: block; font-size: 16px; line-height: 1.5; color: #D5DEE8;">Director of Home Services</span></li></ol>
+<div style="margin-top: auto; padding-top: 4px;"><a href="Careers.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 18px; font-weight: 700; color: #FFFFFF; text-decoration-line: underline; text-decoration-color: #F5A624; text-decoration-thickness: 3px; text-underline-offset: 6px;">Join our caregiver team<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div>
+</article>
+</div>
+</div>
+</section>
+
+<section class="ar-own" aria-labelledby="values-title" style="background: #FFFFFF;">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(64px, 7vw, 100px) clamp(20px, 4vw, 40px); ">
+<div class="ar-split" style="align-items: center;">
+<div class="rv" style="display: flex; flex-direction: column; align-items: flex-start; gap: 16px;">
+<p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; line-height: 1.6; letter-spacing: 0.14em; text-transform: uppercase; color: #03172A;"><span aria-hidden="true" style="flex: 0 0 12px; width: 12px; height: 12px; background: #F5A624;"></span>Our values</p>
+<h2 id="values-title" style="margin: 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -0.02em; color: #03172A; text-wrap: balance;">Our name is our promise.</h2>
+<p style="margin: 0; max-width: 34em; font-size: 19px; line-height: 1.6; color: #33445A;">Each letter of ARIS stands for a value we hire for and answer to.</p>
+</div>
+<ul class="rv" aria-label="ARIS values" style="list-style: none; margin: 0; padding: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 8px; border-radius: 16px; background: #03172A;"><li style="position: relative; display: flex; flex-direction: column; gap: 10px; padding: clamp(24px, 2.6vw, 36px); border-radius: 8px; background: #FEF6E9;"><span aria-hidden="true" style="position: absolute; top: 22px; right: 22px; width: 12px; height: 12px; background: #F5A624;"></span><span aria-hidden="true" style="font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: clamp(72px, 7vw, 104px); line-height: 0.85; letter-spacing: -0.04em; color: #03172A;">A</span><h3 style="margin: 10px 0 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: 26px; line-height: 1.2; letter-spacing: -0.015em; color: #03172A;">Accountability</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #33445A;">We answer for the welfare of every client and every caregiver.</p></li><li style="position: relative; display: flex; flex-direction: column; gap: 10px; padding: clamp(24px, 2.6vw, 36px); border-radius: 8px; background: #EEF2F6;"><span aria-hidden="true" style="position: absolute; top: 22px; right: 22px; width: 12px; height: 12px; background: #F5A624;"></span><span aria-hidden="true" style="font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: clamp(72px, 7vw, 104px); line-height: 0.85; letter-spacing: -0.04em; color: #03172A;">R</span><h3 style="margin: 10px 0 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: 26px; line-height: 1.2; letter-spacing: -0.015em; color: #03172A;">Respect</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #33445A;">Clients, families and caregivers are treated with dignity.</p></li><li style="position: relative; display: flex; flex-direction: column; gap: 10px; padding: clamp(24px, 2.6vw, 36px); border-radius: 8px; background: #EEF2F6;"><span aria-hidden="true" style="position: absolute; top: 22px; right: 22px; width: 12px; height: 12px; background: #F5A624;"></span><span aria-hidden="true" style="font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: clamp(72px, 7vw, 104px); line-height: 0.85; letter-spacing: -0.04em; color: #03172A;">I</span><h3 style="margin: 10px 0 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: 26px; line-height: 1.2; letter-spacing: -0.015em; color: #03172A;">Integrity</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #33445A;">We hold ourselves to high moral and professional standards.</p></li><li style="position: relative; display: flex; flex-direction: column; gap: 10px; padding: clamp(24px, 2.6vw, 36px); border-radius: 8px; background: #FEF6E9;"><span aria-hidden="true" style="position: absolute; top: 22px; right: 22px; width: 12px; height: 12px; background: #F5A624;"></span><span aria-hidden="true" style="font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: clamp(72px, 7vw, 104px); line-height: 0.85; letter-spacing: -0.04em; color: #03172A;">S</span><h3 style="margin: 10px 0 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: 26px; line-height: 1.2; letter-spacing: -0.015em; color: #03172A;">Service</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #33445A;">We work to set the standard for non-medical home care.</p></li></ul>
+</div>
+</div>
+</section>
+
+<section class="ar-own" aria-labelledby="mission-title" style="background: #03172A;">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(64px, 7vw, 100px) clamp(20px, 4vw, 40px); ">
+<div class="ar-split">
+<div class="rv" style="display: flex; flex-direction: column; gap: 14px;">
+<p style="margin: 0; font-size: 14px; font-weight: 700; line-height: 1.6; letter-spacing: 0.14em; text-transform: uppercase; color: #F5A624;">Mission &amp; vision</p>
+<h2 id="mission-title" style="margin: 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -0.02em; color: #FFFFFF; text-wrap: balance;">Client-centered care, and a team people want to join.</h2>
+</div>
+<div class="rv-kids" style="display: flex; flex-direction: column; gap: 28px;">
+<div style="display: flex; flex-direction: column; gap: 12px; padding-bottom: 28px; border-bottom: 1px solid rgba(213, 222, 232, 0.2);"><p style="margin: 0; font-size: 14px; font-weight: 700; line-height: 1.6; letter-spacing: 0.14em; text-transform: uppercase; color: #B9C6D3;">Our mission</p><p style="margin: 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 600; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.3; letter-spacing: -0.01em; color: #FFFFFF;">To provide client-centered care that helps our clients live dignified, independent lives in their own homes.</p></div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding-bottom: 28px; border-bottom: 1px solid rgba(213, 222, 232, 0.2);"><p style="margin: 0; font-size: 14px; font-weight: 700; line-height: 1.6; letter-spacing: 0.14em; text-transform: uppercase; color: #B9C6D3;">Our vision</p><p style="margin: 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 500; font-size: clamp(22px, 2vw, 26px); line-height: 1.35; color: #D5DEE8;">To be the home care provider, and the employer, of choice in our community.</p></div>
+<p style="margin: 0; display: flex; align-items: center; gap: 12px; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: 24px; line-height: 1.3; color: #F5A624;"><span aria-hidden="true" style="flex: 0 0 14px; width: 14px; height: 14px; background: #F5A624;"></span>Our clients and our caregivers are both #1.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="ar-own" aria-labelledby="about-cta-title" style="background: #FFFFFF;">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(64px, 7vw, 100px) clamp(20px, 4vw, 40px); ">
+<div class="rv" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 64px; padding: clamp(28px, 4vw, 56px); border-radius: 16px; background: #FEF6E9; border: 2px solid #03172A;">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px;">
+<h2 id="about-cta-title" style="margin: 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -0.02em; color: #03172A; text-wrap: balance;">Ready to talk about care?</h2>
+<p style="margin: 0; max-width: 34em; font-size: 19px; line-height: 1.6; color: #33445A;">Call (708) 934-4676 or request care options online. There’s no obligation.</p>
+<p style="margin: 0; font-size: 15px; font-weight: 700; line-height: 1.6; color: #1A5573;">Family-owned since 2011 · Member, Home Care Association of America · VA Community Care provider</p>
+</div>
+<div style="flex: 0 1 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 12px;">
+<div style="display: flex; flex-wrap: wrap; gap: 12px;"><a href="Contact.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; gap: 10px; padding: 0 28px; background: #F5A624; color: #03172A; border-radius: 8px; font-size: 18px; font-weight: 700; text-decoration: none;">Get care options</a><a href="tel:+17089344676" style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 24px; background: #FFFFFF; border: 2px solid #03172A; color: #03172A; border-radius: 8px; font-size: 18px; font-weight: 700; text-decoration: none;">Call (708) 934-4676</a></div>
+<a href="Reviews.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 18px; font-weight: 700; color: #03172A; text-decoration-line: underline; text-decoration-color: #F5A624; text-decoration-thickness: 3px; text-underline-offset: 6px;">Read what families say<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+</div>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,506px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5740}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
