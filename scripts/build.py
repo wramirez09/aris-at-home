@@ -49,6 +49,7 @@ PAGES = {
 ROUTE = {name.split('.')[0]: spec[1] for name, spec in PAGES.items()}
 BLOBS = {'977caa5413980202b33029639d4f2f8b': '/assets/img/aris-logo.png',
          'dc22dd9a1d13f38a35ec1c1dacb10bfb': '/assets/img/hero-caregiver.jpg',
+         'f2a8561f5309133a6ae0963f77032175': '/assets/img/hero-caregiver.jpg',  # 2400px version of the same photo
          '2960ddc66eca566eb5d2040aa1bb3e17': '/assets/img/story-hands.jpg',
          '02654e31db7ad380a3edd51cd66f800d': '/assets/img/companion-laugh.jpg',
          'db07469191e52efbaa52be718ccb899a': '/assets/img/office-sign.jpg'}
@@ -58,7 +59,9 @@ BLOBS = {'977caa5413980202b33029639d4f2f8b': '/assets/img/aris-logo.png',
 PHOTO = {'quality': 78, 'method': 6}
 IMAGES = {
     'aris-logo.png': ([192], None, '', {'lossless': True, 'quality': 100, 'method': 6}),
-    'hero-caregiver.jpg': ([640, 960, 1400], '(min-width: 1080px) 440px, 100vw', ' fetchpriority="high" decoding="async"', PHOTO),
+    # The hero is cropped to 10 / 11 with object-fit: cover and scaled 1.18 for parallax, so the photo
+    # renders much wider than its frame: about 930px on desktop and 1.6x the viewport on phones.
+    'hero-caregiver.jpg': ([800, 1200, 1600, 2000, 2400], '(min-width: 1080px) 930px, 160vw', ' fetchpriority="high" decoding="async"', PHOTO),
     'story-hands.jpg': ([640, 960, 1400], '(min-width: 1080px) 600px, 100vw', ' loading="lazy" decoding="async"', PHOTO),
     'companion-laugh.jpg': ([480, 795], '(min-width: 1080px) 460px, 100vw', ' loading="lazy" decoding="async"', PHOTO),
     'office-sign.jpg': ([567], None, ' decoding="async"', PHOTO),  # ARIS's own photo from their current site; only 567px wide there
@@ -158,7 +161,8 @@ def callbar(home):
 
 BANNER = ('<div class="ar-preview" role="note" style="padding: 10px 16px; background: #F5A624; color: #03172A; text-align: center; '
           'font-family: \'Atkinson Hyperlegible\', Verdana, sans-serif; font-size: 15px; line-height: 1.45;">'
-          '<strong>Design concept</strong> for ARIS at home, prepared by Center Point Digital. This is not the live ARIS website. '
+          '<strong>Design concept</strong> for ARIS at home, prepared by Center Point Digital. This is not the live ARIS website, '
+          'and the Google rating shown is a sample. '
           '<a href="https://www.arisathome.com/" style="color: #03172A; font-weight: 700;">Go to arisathome.com</a></div>')
 
 

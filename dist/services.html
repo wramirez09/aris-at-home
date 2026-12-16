@@ -77,6 +77,7 @@ a[style*="background: #03172A; color: #FFFFFF"]:hover{background:#1A5573 !import
 button[type="submit"]:hover{box-shadow:inset 0 0 0 2px #03172A}
 @keyframes aris-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes aris-plx{from{translate:0 -7%}to{translate:0 7%}}
+@keyframes aris-plx-fg{from{translate:0 36px}to{translate:0 -36px}}
 @media (prefers-reduced-motion: no-preference){
 nav[aria-label="Main"] a{background-image:linear-gradient(#F5A624,#F5A624);background-repeat:no-repeat;background-position:0 100%;background-size:0 3px;transition:background-size .3s cubic-bezier(.22,1,.36,1)}
 nav[aria-label="Main"] a:hover{background-size:100% 3px}
@@ -90,6 +91,7 @@ nav[aria-label="Main"] a:hover{background-size:100% 3px}
 .rv-kids>*:nth-child(5){animation-range:entry 160px entry 440px}
 .rv-kids>*:nth-child(6){animation-range:entry 200px entry 480px}
 .ar-plx{scale:1.18;animation:aris-plx linear both;animation-timeline:view();animation-range:cover}
+.ar-plx-fg{animation:aris-plx-fg linear both;animation-timeline:view();animation-range:cover}
 }
 }
 </style>
@@ -97,7 +99,7 @@ nav[aria-label="Main"] a:hover{background-size:100% 3px}
 </head>
 <body>
 <a class="ar-skip" href="#main">Skip to main content</a>
-<div class="ar-preview" role="note" style="padding: 10px 16px; background: #F5A624; color: #03172A; text-align: center; font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; font-size: 15px; line-height: 1.45;"><strong>Design concept</strong> for ARIS at home, prepared by Center Point Digital. This is not the live ARIS website. <a href="https://www.arisathome.com/" style="color: #03172A; font-weight: 700;">Go to arisathome.com</a></div>
+<div class="ar-preview" role="note" style="padding: 10px 16px; background: #F5A624; color: #03172A; text-align: center; font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; font-size: 15px; line-height: 1.45;"><strong>Design concept</strong> for ARIS at home, prepared by Center Point Digital. This is not the live ARIS website, and the Google rating shown is a sample. <a href="https://www.arisathome.com/" style="color: #03172A; font-weight: 700;">Go to arisathome.com</a></div>
 <div id="top" style="font-family: 'Atkinson Hyperlegible', Verdana, 'Segoe UI', sans-serif; font-size: 18px; line-height: 1.6; color: #03172A; background: #FFFFFF;">
 <div style="font-family: 'Atkinson Hyperlegible', Verdana, 'Segoe UI', sans-serif; font-size: 18px; line-height: 1.6; color: #03172A; background: #FFFFFF;">
 <div class="ar-util" style="background: #03172A; color: #D5DEE8; font-size: 15px; line-height: 1.4;">
@@ -177,7 +179,7 @@ nav[aria-label="Main"] a:hover{background-size:100% 3px}
 <p style="margin: 4px 0 0; align-self: stretch; display: flex; align-items: center; gap: 10px; padding-top: 20px; border-top: 1px solid rgba(213, 222, 232, 0.2); font-size: 17px; line-height: 1.5; color: #D5DEE8;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5A624" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 20px;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>By the hour or around the clock, 7 days a week.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-top: 4px;"><a href="/contact" style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; gap: 10px; padding: 0 28px; background: #F5A624; color: #03172A; border-radius: 8px; font-size: 18px; font-weight: 700; text-decoration: none;">Ask about companion care</a><a href="tel:+17089344676" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 18px; font-weight: 700; color: #FFFFFF;">Call (708) 934-4676</a></div>
 </div>
-<div class="s-5 m-2 rv"><div style="overflow: clip; border-radius: 12px; background: #DCE4EC;"><img class="ar-plx" src="/assets/img/companion-laugh.9a867efe.795.webp" srcset="/assets/img/companion-laugh.fe94252b.480.webp 480w, /assets/img/companion-laugh.9a867efe.795.webp 795w" sizes="(min-width: 1080px) 460px, 100vw" loading="lazy" decoding="async" alt="An older woman laughing in her armchair as she holds her caregiver’s hands" width="795" height="994" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: 640px; object-fit: cover; object-position: 45% 50%; background: #DCE4EC;"></div></div>
+<div class="s-5 m-2 rv" style="position: relative;"><div aria-hidden="true" class="ar-plx-fg" style="position: absolute; left: 20px; bottom: 20px; z-index: 1; padding: 10px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 16px 32px -14px rgba(3, 23, 42, 0.55);"><img src="/assets/img/aris-logo.7b5c3aee.192.webp" alt="" width="72" height="72" style="display: block; width: 72px; height: 72px;"></div><div style="overflow: clip; border-radius: 12px; background: #DCE4EC;"><img class="ar-plx" src="/assets/img/companion-laugh.9a867efe.795.webp" srcset="/assets/img/companion-laugh.fe94252b.480.webp 480w, /assets/img/companion-laugh.9a867efe.795.webp 795w" sizes="(min-width: 1080px) 460px, 100vw" loading="lazy" decoding="async" alt="An older woman laughing in her armchair as she holds her caregiver’s hands" width="795" height="994" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: 640px; object-fit: cover; object-position: 45% 50%; background: #DCE4EC;"></div></div>
 </div>
 </div>
 </section>

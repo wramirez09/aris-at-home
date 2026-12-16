@@ -76,6 +76,10 @@ a[style*="border: 2px solid #03172A"]:hover{background:#EEF2F6 !important}
 a[style*="background: #03172A; color: #FFFFFF"]:hover{background:#1A5573 !important}
 button[type="submit"]:hover{box-shadow:inset 0 0 0 2px #03172A}
 @keyframes aris-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes aris-pop{from{scale:0;rotate:-90deg}to{scale:1;rotate:0deg}}
+@keyframes aris-draw{from{scale:1 0}to{scale:1 1}}
+@keyframes aris-plx{from{translate:0 -8%}to{translate:0 8%}}
+@keyframes aris-plx-fg{from{translate:0 36px}to{translate:0 -36px}}
 @media (prefers-reduced-motion: no-preference){
 nav[aria-label="Main"] a{background-image:linear-gradient(#F5A624,#F5A624);background-repeat:no-repeat;background-position:0 100%;background-size:0 3px;transition:background-size .3s cubic-bezier(.22,1,.36,1)}
 nav[aria-label="Main"] a:hover{background-size:100% 3px}
@@ -88,6 +92,11 @@ nav[aria-label="Main"] a:hover{background-size:100% 3px}
 .rv-kids>*:nth-child(4){animation-range:entry 120px entry 400px}
 .rv-kids>*:nth-child(5){animation-range:entry 160px entry 440px}
 .rv-kids>*:nth-child(6){animation-range:entry 200px entry 480px}
+.ar-proc>li{view-timeline-name:--ar-step}
+.ar-proc>li>span:first-child{animation:aris-pop linear both;animation-timeline:--ar-step;animation-range:entry 40px entry 240px}
+.ar-proc>li:not(:last-child)::after{transform-origin:top;animation:aris-draw linear both;animation-timeline:--ar-step;animation-range:cover 0% cover 30%}
+.ar-plx{scale:1.3;animation:aris-plx linear both;animation-timeline:view();animation-range:cover}
+.ar-plx-fg{animation:aris-plx-fg linear both;animation-timeline:view();animation-range:cover}
 }
 }
 </style>
@@ -95,7 +104,7 @@ nav[aria-label="Main"] a:hover{background-size:100% 3px}
 </head>
 <body>
 <a class="ar-skip" href="#main">Skip to main content</a>
-<div class="ar-preview" role="note" style="padding: 10px 16px; background: #F5A624; color: #03172A; text-align: center; font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; font-size: 15px; line-height: 1.45;"><strong>Design concept</strong> for ARIS at home, prepared by Center Point Digital. This is not the live ARIS website. <a href="https://www.arisathome.com/" style="color: #03172A; font-weight: 700;">Go to arisathome.com</a></div>
+<div class="ar-preview" role="note" style="padding: 10px 16px; background: #F5A624; color: #03172A; text-align: center; font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; font-size: 15px; line-height: 1.45;"><strong>Design concept</strong> for ARIS at home, prepared by Center Point Digital. This is not the live ARIS website, and the Google rating shown is a sample. <a href="https://www.arisathome.com/" style="color: #03172A; font-weight: 700;">Go to arisathome.com</a></div>
 <div id="top" style="font-family: 'Atkinson Hyperlegible', Verdana, 'Segoe UI', sans-serif; font-size: 18px; line-height: 1.6; color: #03172A; background: #FFFFFF;">
 <div style="font-family: 'Atkinson Hyperlegible', Verdana, 'Segoe UI', sans-serif; font-size: 18px; line-height: 1.6; color: #03172A; background: #FFFFFF;">
 <div class="ar-util" style="background: #03172A; color: #D5DEE8; font-size: 15px; line-height: 1.4;">
@@ -139,8 +148,14 @@ nav[aria-label="Main"] a:hover{background-size:100% 3px}
 <a href="/careers" style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 24px; border-radius: 8px; background: #FFFFFF; border: 2px solid #03172A; color: #03172A; font-size: 18px; font-weight: 700; text-decoration: none;">Join our team</a>
 </div>
 </div>
-<div style="flex: 2 1 380px; min-width: 0;">
-<img src="/assets/img/office-sign.04f0c563.567.webp" decoding="async" alt="The ARIS at home sign, reading Compassionate Home Caregiving, hanging outside a brick office building" width="567" height="425" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; background: #DCE4EC;">
+<div style="flex: 2 1 380px; min-width: 0; position: relative;">
+<div style="width: 100%; aspect-ratio: 4 / 3; overflow: clip; border-radius: 12px; background: #DCE4EC;">
+<img class="ar-plx" src="/assets/img/office-sign.04f0c563.567.webp" decoding="async" alt="The ARIS at home sign, reading Compassionate Home Caregiving, hanging outside a brick office building" width="567" height="425" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+</div>
+<div class="ar-plx-fg" style="position: absolute; left: 20px; bottom: 20px; display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 12px; background: #03172A; box-shadow: 0 18px 36px -18px rgba(3, 23, 42, 0.6);">
+<span aria-hidden="true" style="flex: 0 0 12px; width: 12px; height: 12px; background: #F5A624;"></span>
+<p style="margin: 0; display: flex; flex-direction: column;"><strong style="font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: 30px; line-height: 1; color: #F5A624;">2011</strong><span style="font-size: 14px; font-weight: 700; line-height: 1.4; color: #FFFFFF;">Opened February 8 in Hillside</span></p>
+</div>
 </div>
 </div>
 </section>
