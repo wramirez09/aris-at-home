@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ARIS at home — Home, mobile scrolled</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Zilla+Slab:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#03172A}a:hover{color:#03172A}
+:focus-visible{outline:3px solid #F5A624;outline-offset:2px;box-shadow:0 0 0 2px #03172A}
+@keyframes aris-pane{0%,100%{fill:#FEF6E9}50%{fill:#FFFFFF}}
+@keyframes aris-set{from{opacity:0;transform:translateY(-14px) scale(.2) rotate(-45deg)}to{opacity:1;transform:none}}
+.aris-glass .jewels rect{transform-box:fill-box;transform-origin:center;animation:aris-set .6s cubic-bezier(.34,1.56,.64,1) both;animation-delay:2.2s}
+.aris-glass .jewels rect:nth-child(2){animation-delay:2.34s}
+.aris-glass .jewels rect:nth-child(3){animation-delay:2.48s}
+.aris-glass .jewels rect:nth-child(4){animation-delay:2.62s}
+.aris-glass .jewels rect:nth-child(5){animation-delay:2.76s}
+.aris-glass .jewels rect:nth-child(6){animation-delay:2.9s}
+.aris-glass .pane{animation:aris-pane 1.6s ease-in-out 3.4s 1 both}
+@keyframes aris-lead{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.aris-glass .leads path{stroke-dasharray:1;stroke-dashoffset:0;animation:aris-lead 2.4s cubic-bezier(.45,0,.2,1) both}
+.aris-glass .leads path:nth-child(2){animation-delay:.6s}
+@media (prefers-reduced-motion: reduce){.aris-glass *{animation:none !important}}
+</style>
+</helmet>
+<div id="top" style="width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column; background: #EEF2F6; font-family: 'Atkinson Hyperlegible', Verdana, 'Segoe UI', sans-serif; font-size: 17px; line-height: 1.55; color: #03172A;">
+<header style="flex: 0 0 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 20px; background: #FFFFFF; border-bottom: 1px solid #D6DEE6;">
+<a href="#top" style="display: inline-flex; align-items: center; text-decoration: none;"><img src="/_blob/977caa5413980202b33029639d4f2f8b" alt="ARIS at home" width="50" height="50" style="display: block; width: 50px; height: 50px;"></a>
+<button type="button" aria-label="Open menu" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 8px; background: transparent; color: #03172A; cursor: pointer;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+</header>
+<div style="display: flex; flex-direction: column; gap: 24px; padding: 20px 20px 0;">
+<div style="position: relative;">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 10px; border-radius: 6px; background: #03172A; box-shadow: 0 24px 48px -28px rgba(3, 23, 42, 0.55);">
+<svg class="aris-glass" viewBox="0 0 440 120" aria-hidden="true" style="display: block; width: 100%; height: auto;">
+<rect width="440" height="120" fill="#FDE9C8"></rect>
+<rect class="pane" x="140" y="36" width="160" height="48" fill="#FEF6E9"></rect>
+<g class="leads" fill="none" stroke="#03172A" stroke-width="4">
+<path pathLength="1" d="M70 0V120M140 0V120M220 0V120M300 0V120M370 0V120"></path>
+<path pathLength="1" d="M0 60H140M300 60H440M140 36H300M140 84H300"></path>
+</g>
+<g class="jewels" stroke="#03172A" stroke-width="3">
+<rect x="209" y="25" width="22" height="22" fill="#F5A624"></rect>
+<rect x="209" y="73" width="22" height="22" fill="#F5A624"></rect>
+<rect x="132" y="52" width="16" height="16" fill="#F5A624"></rect>
+<rect x="292" y="52" width="16" height="16" fill="#F5A624"></rect>
+<rect x="61" y="51" width="18" height="18" fill="#A9CDB4"></rect>
+<rect x="361" y="51" width="18" height="18" fill="#A9CDB4"></rect>
+</g>
+</svg>
+<img src="/_blob/dc22dd9a1d13f38a35ec1c1dacb10bfb" alt="A smiling caregiver sharing a laugh with an older woman" width="1400" height="990" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 40% 25%; background: #DCE4EC;">
+</div>
+<div style="position: absolute; left: 22px; right: 22px; bottom: 22px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: #FFFFFF; box-shadow: 0 12px 28px -14px rgba(3, 23, 42, 0.45);">
+<span aria-hidden="true" style="flex: 0 0 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #F5A624;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#03172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
+<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #1A5573;"><strong style="display: block; font-size: 16px; color: #03172A;">Care when you need it</strong>By the hour or around the clock, 7 days a week.</p>
+</div>
+</div>
+<section aria-label="First-week offer" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: 14px; background: #03172A; color: #FFFFFF;">
+<div style="display: flex; align-items: center; gap: 14px;">
+<p style="margin: 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 700; font-size: 64px; line-height: 0.9; letter-spacing: -0.02em; color: #F5A624;">20%</p>
+<p style="margin: 0; font-family: 'Zilla Slab', Rockwell, Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1.15; color: #FFFFFF;">off your<br>first week</p>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #D5DEE8;">Try ARIS for a week at a reduced rate. Keep the savings whether or not you continue.</p>
+<a href="#contact" style="display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 8px; background: #F5A624; color: #03172A; font-size: 17px; font-weight: 700; text-decoration: none;">Claim 20% off</a>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; color: #B9C6D3;">Terms apply: at least 4 hours a day or 12 hours that week, for private-pay and trust-managed clients.</p>
+</section>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px 16px 24px; background: #FFFFFF; border-top: 1px solid #D6DEE6; box-shadow: 0 -12px 24px -16px rgba(3, 23, 42, 0.35);">
+<a href="tel:+17089344676" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 8px; background: #F5A624; color: #03172A; font-size: 17px; font-weight: 700; text-decoration: none;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>Call now</a>
+<a href="#contact" style="display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 8px; background: #03172A; color: #FFFFFF; font-size: 17px; font-weight: 700; text-decoration: none;">Get care options</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
