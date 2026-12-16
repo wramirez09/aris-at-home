@@ -1,6 +1,6 @@
 # ARIS at home: website redesign preview
 
-A working preview of the ARIS at home website redesign by Center Point Digital, built from the Claude design canvas.
+A working preview of the ARIS at home website redesign by Centerpoint Digital, built from the Claude design canvas.
 
 This is **not the live ARIS website**. Preview builds carry a "design concept" bar, tell search engines not to index them (`noindex` meta tag and `X-Robots-Tag` header), and their care request forms show ARIS's phone number instead of sending anything. Their `robots.txt` allows crawling on purpose: a block there would stop search engines from reading the `noindex`, and a linked preview address could still be listed without its content.
 

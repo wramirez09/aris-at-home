@@ -161,7 +161,7 @@ def callbar(home):
 
 BANNER = ('<div class="ar-preview" role="note" style="padding: 10px 16px; background: #F5A624; color: #03172A; text-align: center; '
           'font-family: \'Atkinson Hyperlegible\', Verdana, sans-serif; font-size: 15px; line-height: 1.45;">'
-          '<strong>Design concept</strong> for ARIS at home, prepared by Center Point Digital. This is not the live ARIS website, '
+          '<strong>Design concept</strong> for ARIS at home, prepared by Centerpoint Digital. This is not the live ARIS website, '
           'and the Google rating shown is a sample. '
           '<a href="https://www.arisathome.com/" style="color: #03172A; font-weight: 700;">Go to arisathome.com</a></div>')
 
