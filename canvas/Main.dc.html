@@ -53,8 +53,6 @@ button[type="submit"]:hover{box-shadow:inset 0 0 0 2px #03172A}
 .ar-nav a{background-image:linear-gradient(#F5A624,#F5A624);background-repeat:no-repeat;background-position:0 100%;background-size:0 3px;transition:background-size .3s cubic-bezier(.22,1,.36,1)}
 .ar-nav a:hover{background-size:100% 3px}
 .ar-cell:hover{translate:0 -3px}
-.ar-zoom img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
-.ar-zoom:hover img{transform:scale(1.03)}
 @supports (animation-timeline: view()){
 .rv,.rv-kids>*{animation:aris-rise linear both;animation-timeline:view();animation-range:entry 0% entry 280px}
 .rv-kids>*:nth-child(2){animation-range:entry 40px entry 320px}
@@ -65,7 +63,7 @@ button[type="submit"]:hover{box-shadow:inset 0 0 0 2px #03172A}
 .ar-plx{scale:1.18;animation:aris-plx linear both;animation-timeline:view();animation-range:cover}
 .ar-proc li{view-timeline-name:--ar-step}
 .ar-proc li>span:first-child{animation:aris-pop linear both;animation-timeline:--ar-step;animation-range:entry 40px entry 240px}
-.ar-proc li:not(:last-child)::after{transform-origin:top;animation:aris-draw linear both;animation-timeline:--ar-step;animation-range:entry 160px cover 55%}
+.ar-proc li:not(:last-child)::after{transform-origin:top;animation:aris-draw linear both;animation-timeline:--ar-step;animation-range:cover 0% cover 30%}
 }
 }
 
@@ -306,7 +304,7 @@ button[type="submit"]:hover{box-shadow:inset 0 0 0 2px #03172A}
 </li>
 </ul>
 </div>
-<article class="ar-zoom rv" style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; border-radius: 14px; overflow: clip; background: #FFFFFF; border: 1px solid #D6DEE6;">
+<article class="rv" style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; border-radius: 14px; overflow: clip; background: #FFFFFF; border: 1px solid #D6DEE6;">
 <img class="ar-plx" src="/_blob/2960ddc66eca566eb5d2040aa1bb3e17" alt="A younger hand holding an older person’s hands" width="1400" height="954" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 55% 50%; background: #DCE4EC;">
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 32px;">
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #22344A;">Travis Slaby and Dan Grycza met in 2006 while working for a medical home care company. On February 8, 2011, they opened ARIS at home in Hillside.</p>

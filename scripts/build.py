@@ -50,7 +50,8 @@ ROUTE = {name.split('.')[0]: spec[1] for name, spec in PAGES.items()}
 BLOBS = {'977caa5413980202b33029639d4f2f8b': '/assets/img/aris-logo.png',
          'dc22dd9a1d13f38a35ec1c1dacb10bfb': '/assets/img/hero-caregiver.jpg',
          '2960ddc66eca566eb5d2040aa1bb3e17': '/assets/img/story-hands.jpg',
-         '02654e31db7ad380a3edd51cd66f800d': '/assets/img/companion-laugh.jpg'}
+         '02654e31db7ad380a3edd51cd66f800d': '/assets/img/companion-laugh.jpg',
+         'db07469191e52efbaa52be718ccb899a': '/assets/img/office-sign.jpg'}
 # Responsive WebP versions, with a content hash in each name so assets can be cached for a year.
 # name -> widths to generate, the sizes attribute, extra attributes for the <img>, WebP settings.
 # The logo is lossless so its flat brand colors come out exact.
@@ -60,6 +61,7 @@ IMAGES = {
     'hero-caregiver.jpg': ([640, 960, 1400], '(min-width: 1080px) 440px, 100vw', ' fetchpriority="high" decoding="async"', PHOTO),
     'story-hands.jpg': ([640, 960, 1400], '(min-width: 1080px) 600px, 100vw', ' loading="lazy" decoding="async"', PHOTO),
     'companion-laugh.jpg': ([480, 795], '(min-width: 1080px) 460px, 100vw', ' loading="lazy" decoding="async"', PHOTO),
+    'office-sign.jpg': ([567], None, ' decoding="async"', PHOTO),  # ARIS's own photo from their current site; only 567px wide there
 }
 # Old Wix addresses that move (the six main pages keep their Wix addresses).
 REDIRECTS = [('/copy-of-contact', '/contact'), ('/companion-care-service', '/services#companion'),
