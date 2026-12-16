@@ -82,6 +82,7 @@ a[style*="background: #03172A; color: #FFFFFF"]:hover{background:#1A5573 !import
 button[type="submit"]:hover{box-shadow:inset 0 0 0 2px #03172A}
 @keyframes aris-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes aris-plx{from{translate:0 -7%}to{translate:0 7%}}
+@keyframes aris-plx-fg{from{translate:0 36px}to{translate:0 -36px}}
 @keyframes aris-pop{from{scale:0;rotate:-90deg}to{scale:1;rotate:0deg}}
 @keyframes aris-draw{from{scale:1 0}to{scale:1 1}}
 @media (prefers-reduced-motion: no-preference){
@@ -96,6 +97,7 @@ button[type="submit"]:hover{box-shadow:inset 0 0 0 2px #03172A}
 .rv-kids>*:nth-child(5){animation-range:entry 160px entry 440px}
 .rv-kids>*:nth-child(6){animation-range:entry 200px entry 480px}
 .ar-plx{scale:1.18;animation:aris-plx linear both;animation-timeline:view();animation-range:cover}
+.ar-plx-fg{animation:aris-plx-fg linear both;animation-timeline:view();animation-range:cover}
 .ar-proc li{view-timeline-name:--ar-step}
 .ar-proc li>span:first-child{animation:aris-pop linear both;animation-timeline:--ar-step;animation-range:entry 40px entry 240px}
 .ar-proc li:not(:last-child)::after{transform-origin:top;animation:aris-draw linear both;animation-timeline:--ar-step;animation-range:cover 0% cover 30%}
