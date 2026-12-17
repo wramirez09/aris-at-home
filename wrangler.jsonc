@@ -8,10 +8,15 @@
     "not_found_handling": "404-page",
     // /services is served from services.html.
     "html_handling": "auto-trailing-slash"
-  }
-  // Launch settings (README, "Going live on www.arisathome.com"). Uncomment them in the same commit as the
-  // production build: they serve www.arisathome.com and stop serving the workers.dev address and version URLs.
-  // , "routes": [{ "pattern": "www.arisathome.com", "custom_domain": true }]
-  // , "workers_dev": false
-  // , "preview_urls": false
+  },
+  // The preview's address on Centerpoint Digital's own domain. Cloudflare adds the DNS record for it on deploy.
+  "routes": [{ "pattern": "aris.centerpointdigital.cc", "custom_domain": true }],
+  // With routes set, workers.dev would switch off by default; keep it on so links already sent still work.
+  "workers_dev": true
+  // Launch settings (README, "Going live on www.arisathome.com"). In the same commit as the production build,
+  // replace the routes above with these: they serve www.arisathome.com and stop serving the workers.dev
+  // address and version URLs.
+  // "routes": [{ "pattern": "www.arisathome.com", "custom_domain": true }],
+  // "workers_dev": false,
+  // "preview_urls": false
 }
