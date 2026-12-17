@@ -23,7 +23,7 @@ PREVIEW = os.environ.get('ARIS_PREVIEW', '1') != '0'
 # Production address: canonical tags, sitemap.xml, robots.txt and the structured data use it.
 SITE_URL = os.environ.get('ARIS_SITE_URL', 'https://www.arisathome.com').rstrip('/')
 # Where preview builds are served. The preview's structured data points its logo here so the image loads.
-PREVIEW_URL = os.environ.get('ARIS_PREVIEW_URL', 'https://aris-at-home.wramirez1980.workers.dev').rstrip('/')
+PREVIEW_URL = os.environ.get('ARIS_PREVIEW_URL', 'https://aris.centerpointdigital.cc').rstrip('/')
 PHONE_HREF = 'tel:+17089344676'
 
 # canvas file -> output file, route, header tab, title, meta description

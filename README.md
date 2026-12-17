@@ -30,7 +30,7 @@ To pick up design changes, replace the files in `canvas/` with the current canva
 
 ## Deploy on Cloudflare
 
-The site runs as a Cloudflare Worker with static assets (`wrangler.jsonc`): every push to `main` redeploys `dist/` to https://aris-at-home.wramirez1980.workers.dev/. Unknown URLs get `dist/404.html`, and `/services` is served from `services.html`.
+The site runs as a Cloudflare Worker with static assets (`wrangler.jsonc`): every push to `main` redeploys `dist/` to https://aris.centerpointdigital.cc/ (a custom domain on Centerpoint Digital's Cloudflare zone; the older https://aris-at-home.wramirez1980.workers.dev/ address still works). Unknown URLs get `dist/404.html`, and `/services` is served from `services.html`.
 
 `dist/_headers` sets the noindex header on preview builds and caches `/assets/` for a year. Images carry a content hash in their names and `site.js` a version query, so a changed file always gets a new URL.
 
